@@ -49,6 +49,17 @@ These limits should remain visible in product copy until real sources, identity,
 - Keep the detailed record private by default. Ask for explicit, informed, purpose-specific consent before sharing a credential or timeline excerpt.
 - Provide an access history, export, correction/dispute path, consent withdrawal, and retention/deletion policy that is clear for each record type.
 
+#### WhatsApp and email are channels, not identity authorities
+
+BRASA should support WhatsApp and email as convenient channels for lessons, receipts, notices, statements, and credential links. They establish reachability or control of a channel; they do not prove that a receipt is genuine, that a person holds a role, or that an issuer's credential is trustworthy.
+
+- WhatsApp can carry lessons, signed receipt links, and low-risk, transaction-bound confirmation challenges. If a login or action starts inside the same WhatsApp conversation, a second WhatsApp message is not an independent second factor.
+- WhatsApp's own optional two-step verification protects the WhatsApp account. It does not authenticate a person to BRASA or authorize access to Life Ledger records.
+- Email is useful for delivery, notices, backup contact, and account recovery workflows. Do not count email as BRASA's second authentication factor. NIST SP 800-63B-4 says email must not be used as an out-of-band authenticator.
+- Use a passkey or another phishing-resistant authenticator for sensitive actions such as viewing or exporting the full Life Ledger, sharing rights or government records, changing recovery details, or approving financial actions. WhatsApp and email can notify the member about those actions.
+- If a WhatsApp challenge is used to confirm a web session, bind it to that specific session and action; make it short-lived, single-use, rate-limited, and resistant to replay. Check number-porting, device-change, and other risk signals, and provide alternative authenticators.
+- Never place a full credential, private ledger history, or secret in a notification preview or long-lived link. A receipt submitted by WhatsApp or email remains member-submitted until the issuing business or payment source verifies it.
+
 ### 2. Signed domain events and credentials
 
 Every event should carry enough context for a person and a verifier to interpret it:
@@ -153,3 +164,6 @@ Reviewed 28 December 2026. Use stable final specifications as the interoperabili
 - [European Digital Identity Wallet](https://commission.europa.eu/topics/digital-economy-and-society/european-digital-identity_en)
 - [NIST Privacy Framework](https://csrc.nist.gov/pubs/cswp/10/nist-privacy-framework-version-10/final)
 - [NIST AI Risk Management Framework core](https://airc.nist.gov/airmf-resources/airmf/5-sec-core/)
+- [NIST SP 800-63B-4: Authentication and Authenticator Management](https://pages.nist.gov/800-63-4/sp800-63b.html)
+- [WhatsApp Help Center: Two-step verification and passkeys](https://faq.whatsapp.com/1278661612895630/?cms_platform=web&locale=en_US)
+- [Meta WhatsApp Business Account message templates](https://developers.facebook.com/docs/graph-api/reference/whats-app-business-account/message_templates)
