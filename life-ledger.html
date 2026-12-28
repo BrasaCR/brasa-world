@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The planned BRASA Life Ledger: a member timeline of verified education, business, and government-service activity in BRASA.">
+  <title>BRASA Life Ledger — Your BRASA timeline</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..700&family=Geist:wght@300..600&display=swap" rel="stylesheet">
+  <style>
+    :root{--ink:#1b1a17;--soft:#6b6862;--paper:#fbf9f4;--cream:#f5f0e5;--rule:#e5dfd0;--accent:#8c3a1f;--serif:'Fraunces','Times New Roman',serif;--sans:'Geist','Helvetica Neue',system-ui,sans-serif}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--paper);color:var(--ink);font:300 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+    a{color:inherit}
+    .wrap{max-width:1120px;margin:auto;padding:0 clamp(1.25rem,4vw,3rem)}
+    header{height:84px;border-bottom:1px solid var(--rule);display:flex;align-items:center;justify-content:space-between;gap:1rem}
+    .brand{font:500 1.2rem var(--serif);text-decoration:none}
+    .status{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+    main{padding-block:clamp(3rem,8vw,6.5rem)}
+    .eyebrow{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin:0 0 1rem}
+    h1,h2,h3{font-family:var(--serif);font-weight:350;line-height:1.08;letter-spacing:-.02em}
+    h1{font-size:clamp(2.5rem,6vw,5rem);max-width:15ch;margin:0}
+    .intro{font-size:clamp(1.05rem,2vw,1.25rem);max-width:64ch;color:var(--soft);margin:1.4rem 0 0}
+    .notice{margin-top:2rem;border-left:3px solid var(--accent);background:#f2ede0;padding:1.1rem 1.25rem;max-width:70ch}
+    .notice strong{display:block;margin-bottom:.2rem;color:var(--ink)}
+    .section-head{margin-top:clamp(4rem,8vw,6rem);margin-bottom:1.4rem}
+    .section-head h2{font-size:clamp(1.8rem,3.4vw,2.7rem);margin:0}
+    .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+    article{border:1px solid var(--rule);background:#fff;padding:1.5rem}
+    article .num{font-size:.68rem;letter-spacing:.16em;color:var(--accent)}
+    article h3{font-size:1.55rem;margin:.65rem 0}
+    article p{color:var(--soft);margin:0}
+    .privacy{margin-top:2rem;max-width:70ch;color:var(--soft)}
+    .actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2.3rem}
+    .button{display:inline-block;padding:.8rem 1rem;background:var(--ink);color:var(--cream);text-decoration:none;font-size:.8rem;letter-spacing:.04em}
+    .button.secondary{background:transparent;color:var(--accent);border:1px solid var(--rule)}
+    footer{border-top:1px solid var(--rule);padding:1.5rem 0;color:var(--soft);font-size:.78rem}
+    @media(max-width:760px){.grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <a class="brand" href="/">BRASA</a>
+    <span class="status">Member view · in development</span>
+  </header>
+  <main class="wrap">
+    <p class="eyebrow">Your BRASA record</p>
+    <h1>Your life in BRASA, in one timeline.</h1>
+    <p class="intro">The BRASA Life Ledger is designed to bring your verified learning, business, and government-service activity together over time, with each entry showing what happened, when, and which BRASA system recorded it.</p>
+
+    <div class="notice" role="status">
+      <strong>The member ledger is in development.</strong>
+      No live member records are available here yet. This page does not collect personal information.
+    </div>
+
+    <div class="section-head">
+      <p class="eyebrow">Three connected parts</p>
+      <h2>One record of your BRASA journey.</h2>
+    </div>
+    <div class="grid">
+      <article>
+        <span class="num">01 · EDUCATION</span>
+        <h3>What you learn</h3>
+        <p>Planned entries include learning milestones, completed courses, and credentials recorded by connected BRASA education systems.</p>
+      </article>
+      <article>
+        <span class="num">02 · BUSINESS</span>
+        <h3>How you build</h3>
+        <p>Planned entries include business learning and verified activity recorded through participating BRASA business systems.</p>
+      </article>
+      <article>
+        <span class="num">03 · GOVERNMENT</span>
+        <h3>Services you use</h3>
+        <p>Government-service entries depend on authorized integrations with participating services. They are not available on this page today.</p>
+      </article>
+    </div>
+
+    <p class="privacy">The Life Ledger is a member record. The public BRASA Open Ledger is a separate view for system-wide business flows and allocations; it is not a public directory of people’s personal activity.</p>
+
+    <div class="actions">
+      <a class="button" href="/open-ledger-dashboard.html">Explore the BRASA Open Ledger</a>
+      <a class="button secondary" href="/">Back to BRASA.World</a>
+    </div>
+  </main>
+  <footer><div class="wrap">BRASA Life Ledger · Member activity is not connected to this page yet.</div></footer>
+</body>
+</html>
