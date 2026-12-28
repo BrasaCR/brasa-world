@@ -43,8 +43,11 @@ These limits should remain visible in product copy until real sources, identity,
 
 ### 1. Member identity and access
 
-- Assign a random, opaque internal member identifier. Use a different pairwise identifier for each domain or relying party so unrelated services cannot easily correlate the person.
-- Support strong sign-in such as passkeys, with documented recovery and account support. Phone and date of birth may be used only where justified as contact or verification attributes; they are not the account key or access token.
+- Issue one globally recognized BRASA ID for a person across BRASA Education, Business, and Government. Keep the BRASA ID stable if a member changes phone number, SIM, carrier, device, or contact channel. Do not derive it from phone number or date of birth.
+- Use the BRASA ID as the member-facing identifier, and keep authentication secrets and sensitive record access behind the identity service. A visible ID alone must not authorize access. Avoid publishing personal ledger data or exposing a lookup endpoint that reveals whether an ID belongs to a person.
+- Treat a mobile phone as the expected access channel, including feature phones through USSD. Design enrollment, PIN entry, recovery, language, and session expiry for basic devices and intermittent connectivity. Plan carrier/USSD gateway integration and localized support.
+- Verify control of the phone during enrollment and on number changes, but do not treat a phone number as the permanent identity. Provide account recovery for lost phones and SIM changes. Use transaction-bound confirmation and additional step-up authentication for sensitive actions where the device and channel support it; retain an accessible recovery path for basic-phone members.
+- Offer stronger phishing-resistant sign-in options, such as passkeys, on devices that support them. These complement the basic-phone path and do not make smartphone ownership a condition of having a BRASA ID.
 - Encrypt member records in transit and at rest, separate encryption keys from the record store, and record privileged access.
 - Keep the detailed record private by default. Ask for explicit, informed, purpose-specific consent before sharing a credential or timeline excerpt.
 - Provide an access history, export, correction/dispute path, consent withdrawal, and retention/deletion policy that is clear for each record type.
