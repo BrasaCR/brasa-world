@@ -517,66 +517,26 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
     <div class="enroll-grid reveal">
 
       <div class="enroll-copy">
-        <p class="eyebrow">Your Acceptance</p>
-        <h2 class="section-h" id="begin-h">Three things, then the World of Brasa.</h2>
+        <p class="eyebrow">Account setup</p>
+        <h2 class="section-h" id="begin-h">One BRASA ID. A world of opportunity.</h2>
         <p class="enroll-lede">
-          To enter a World where Education, Business and Government are one system built precisely for you. Enter your
-          name, your phone number, and your date of birth — <strong>your phone and date of birth together are your
-          BRASA ID.</strong> Your education is free, now and always. Your Brasa Business System is available to you for
-          nominal investment, and all of this is linked to the Government to save time and money.
+          BRASA is building one globally recognized BRASA ID for access to education, business, and government services. A phone is the practical access point, including older phones through USSD, so people can participate without a smartphone. This page does not issue an ID or create an account yet; the former browser-only form did not verify or save an account and has been removed.
         </p>
         <ul class="enroll-points">
-          <li class="enroll-point"><span class="enroll-point-num">1</span><span>Your name — how the school greets you.</span></li>
-          <li class="enroll-point"><span class="enroll-point-num">2</span><span>Your phone number — half of your BRASA ID.</span></li>
-          <li class="enroll-point"><span class="enroll-point-num">3</span><span>Your date of birth — the other half. Together, that's you.</span></li>
+          <li class="enroll-point"><span class="enroll-point-num">1</span><span>Your BRASA ID is intended to work across the BRASA world, not just one service.</span></li>
+          <li class="enroll-point"><span class="enroll-point-num">2</span><span>Phone and USSD access are part of the plan for basic phones and low-connectivity areas.</span></li>
+          <li class="enroll-point"><span class="enroll-point-num">3</span><span>Email and WhatsApp can support opted-in updates; a changed phone number must not change your BRASA ID.</span></li>
         </ul>
       </div>
 
-      <div class="enroll-card" id="enrollCard">
-        <form class="enroll-form" id="enrollForm" novalidate>
-          <p class="enroll-card-eyebrow">Free Education — Every Level</p>
-          <h3 class="enroll-card-h">Enter Brasa World.</h3>
-
-          <div class="field">
-            <label class="field-label" for="f-name">Your name</label>
-            <input class="field-input" id="f-name" name="name" type="text" autocomplete="name" placeholder="Maria Santos" required>
-          </div>
-
-          <div class="field">
-            <label class="field-label" for="f-phone">Phone number</label>
-            <input class="field-input" id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+506 8888 8888" required>
-          </div>
-
-          <div class="field">
-            <label class="field-label" for="f-dob">Date of birth</label>
-            <input class="field-input" id="f-dob" name="dob" type="date" required>
-          </div>
-
-          <button class="enroll-submit" type="submit">
-            Enter
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
-          </button>
-          <p class="enroll-free">Your education is <strong>free</strong> — now and always.</p>
-        </form>
-
-        <div class="enroll-confirm" id="enrollConfirm" aria-live="polite">
-          <p class="confirm-eyebrow">
-            <span class="confirm-check">
-              <svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 8.5l3.5 3.5L13 5"/></svg>
-            </span>
-            You're enrolled
-          </p>
-          <h3 class="confirm-h" id="confirmGreeting">Welcome, citizen.</h3>
-          <p class="confirm-body">Your education is free — every level, in your language. Start any time.</p>
-          <div class="confirm-id-wrap">
-            <div class="confirm-id-label">Your BRASA ID</div>
-            <div class="confirm-id" id="confirmId">—</div>
-          </div>
-          <a class="confirm-cta" href="index.html#full-catalog">
-            Open the catalog
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
-          </a>
-        </div>
+      <div class="enroll-card" role="status" aria-live="polite">
+        <p class="enroll-card-eyebrow">No account is created here</p>
+        <h3 class="enroll-card-h">BRASA ID enrollment is being built.</h3>
+        <p class="enroll-lede">The BRASA ID service will connect a person to the BRASA systems they choose to use. Until enrollment is live, you can explore the catalog without entering personal information here.</p>
+        <a class="enroll-submit" href="index.html#full-catalog">
+          Open the learning catalog
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+        </a>
       </div>
 
     </div>
@@ -621,28 +581,7 @@ const io = new IntersectionObserver((entries) => {
 }, { threshold: 0, rootMargin: '0px 0px -10% 0px' });
 document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
 
-// Enrollment
-const form = document.getElementById('enrollForm');
-const card = document.getElementById('enrollCard');
-form.addEventListener('submit', (e) => {
-  e.preventDefault();
-  const name = document.getElementById('f-name').value.trim();
-  const phone = document.getElementById('f-phone').value.trim();
-  const dob = document.getElementById('f-dob').value;
-  if (!name || !phone || !dob) {
-    form.querySelectorAll('[required]').forEach((el) => { if (!el.value.trim()) el.reportValidity(); });
-    return;
-  }
-  // BRASA ID = phone digits · date of birth (compact)
-  const phoneDigits = phone.replace(/\D/g, '');
-  const dobCompact = dob.replace(/-/g, '');
-  const brasaId = phoneDigits + '·' + dobCompact;
-
-  const firstName = name.split(/\s+/)[0];
-  document.getElementById('confirmGreeting').textContent = 'Welcome, ' + firstName + '.';
-  document.getElementById('confirmId').textContent = brasaId;
-  card.classList.add('is-done');
-});
+// No browser-only enrollment or identity generation is performed on this page.
 </script>
 
 </body>
